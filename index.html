@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaheen Digital Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #1A9E8F;
+      --primary-dark: #13796C;
+      --primary-light: rgba(26, 158, 143, 0.10);
+      --primary-mid: rgba(26, 158, 143, 0.18);
+      --secondary: #3B5FDE;
+      --secondary-light: rgba(59, 95, 222, 0.10);
+      --orange: #F26B3A;
+      --orange-light: rgba(242, 107, 58, 0.10);
+      --green: #16A34A;
+      --green-light: rgba(22, 163, 74, 0.10);
+      --red: #DC2626;
+      --red-light: rgba(220, 38, 38, 0.10);
+      --amber: #D97706;
+      --amber-light: rgba(217, 119, 6, 0.10);
+      --bg: #F2F5FA;
+      --bg-white: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #F7F9FC;
+      --text-1: #111827;
+      --text-2: #4B5563;
+      --text-3: #9CA3AF;
+      --border: #E5E9F2;
+      --border-2: #D1D9EA;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.10), 0 3px 8px rgba(0, 0, 0, 0.05);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-xl: 20px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 236px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sb-logo {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sb-logomark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sb-logomark svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .sb-logotext {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-1);
+    }
+
+    .sb-logotext em {
+      color: var(--primary);
+      font-style: normal;
+    }
+
+    .sb-nav {
+      padding: 10px;
+      flex: 1;
+    }
+
+    .sb-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      padding: 10px 10px 5px;
+    }
+
+    .sb-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 11px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: all 0.13s;
+      color: var(--text-2);
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 1px;
+      user-select: none;
+      position: relative;
+      border: 1px solid transparent;
+    }
+
+    .sb-item svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      opacity: 0.65;
+    }
+
+    .sb-item:hover {
+      background: var(--bg);
+      color: var(--text-1);
+    }
+
+    .sb-item:hover svg {
+      opacity: 0.9;
+    }
+
+    .sb-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sb-item.active svg {
+      opacity: 1;
+    }
+
+    .sb-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--primary);
+    }
+
+    .sb-item.tm-nav {
+      background: linear-gradient(90deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+      border-color: rgba(26, 158, 143, 0.2);
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .sb-item.tm-nav svg {
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    .sb-item.tm-nav:hover {
+      background: linear-gradient(90deg, var(--primary-mid) 0%, rgba(59, 95, 222, 0.15) 100%);
+    }
+
+    .sb-item.tm-nav.active {
+      background: linear-gradient(90deg, var(--primary-mid) 0%, rgba(59, 95, 222, 0.15) 100%);
+      border-color: rgba(26, 158, 143, 0.32);
+    }
+
+    .sb-item.tm-nav.active::before {
+      background: var(--primary);
+    }
+
+    .sb-new {
+      margin-left: auto;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: 236px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      height: 58px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tb-greet {
+      flex: 1;
+    }
+
+    .tb-greet .tb-welcome {
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+
+    .tb-greet .tb-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    .tb-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tb-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.13s;
+      white-space: nowrap;
+    }
+
+    .tb-btn-pink {
+      background: #F43F87;
+      color: #fff;
+    }
+
+    .tb-btn-pink:hover {
+      background: #D9266F;
+    }
+
+    .tb-btn-blue {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .tb-btn-blue:hover {
+      background: #2D4DC0;
+    }
+
+    .tb-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-2);
+      transition: all 0.13s;
+    }
+
+    .tb-icon:hover {
+      background: var(--border);
+      color: var(--text-1);
+    }
+
+    .tb-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ── CONTENT WRAP ── */
+    .content-wrap {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .page {
+      display: none;
+      flex: 1;
+      padding: 22px;
+      min-height: calc(100vh - 58px);
+      overflow-y: auto;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .right-panel {
+      width: 272px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px 15px;
+      display: none;
+      overflow-y: auto;
+    }
+
+    .right-panel.show {
+      display: block;
+    }
+
+    .rp-expert {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .rp-expert-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-sm);
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .rp-expert-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rp-expert-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    .rp-expert-sub {
+      font-size: 10.5px;
+      color: var(--text-3);
+      margin-top: 1px;
+    }
+
+    .rp-expert-arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rp-tabs {
+      display: flex;
+      gap: 3px;
+      background: var(--bg);
+      border-radius: var(--r-sm);
+      padding: 3px;
+      margin-bottom: 14px;
+    }
+
+    .rp-tab {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+      transition: all 0.13s;
+    }
+
+    .rp-tab.active {
+      background: var(--surface);
+      color: var(--text-1);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .rp-act-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 12px;
+    }
+
+    .rp-act-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+
+    .rp-act-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .rp-act-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    .rp-act-time {
+      font-size: 10.5px;
+      color: var(--text-3);
+      margin-top: 1px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* ── HOME PAGE ── */
+    .hero-banner {
+      border-radius: var(--r-xl);
+      padding: 26px 30px;
+      margin-bottom: 18px;
+      background: linear-gradient(115deg, var(--primary) 0%, var(--secondary) 100%);
+      min-height: 130px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='30' fill='none' stroke='white' stroke-opacity='0.04' stroke-width='1'/%3E%3Ccircle cx='0' cy='0' r='15' fill='none' stroke='white' stroke-opacity='0.04' stroke-width='1'/%3E%3Ccircle cx='80' cy='80' r='15' fill='none' stroke='white' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+    }
+
+    .hero-quote {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.38;
+      margin-bottom: 6px;
+    }
+
+    .hero-author {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 18px;
+    }
+
+    .tab-pill {
+      padding: 6px 18px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      transition: all 0.13s;
+    }
+
+    .tab-pill.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+      background: var(--primary-light);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .sec-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 13px;
+    }
+
+    .perf-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .perf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.13s;
+    }
+
+    .perf-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .perf-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--r-sm);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ico-teal {
+      background: linear-gradient(135deg, #1A9E8F, #0D7668);
+    }
+
+    .ico-blue {
+      background: linear-gradient(135deg, #3B5FDE, #2744B8);
+    }
+
+    .ico-green {
+      background: linear-gradient(135deg, #16A34A, #0E7A38);
+    }
+
+    .perf-val {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .perf-val.teal {
+      color: var(--primary);
+    }
+
+    .perf-val.blue {
+      color: var(--secondary);
+    }
+
+    .perf-val.green {
+      color: var(--green);
+    }
+
+    .perf-lbl {
+      font-size: 10.5px;
+      color: var(--text-3);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 12px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 13px;
+    }
+
+    .upcoming-empty {
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+      border-radius: var(--r-md);
+      padding: 28px 14px;
+      text-align: center;
+      border: 1px solid rgba(26, 158, 143, 0.12);
+    }
+
+    .upcoming-empty p {
+      font-size: 12.5px;
+      color: var(--text-2);
+      font-weight: 500;
+    }
+
+    .mini-bars {
+      height: 130px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .bar-body {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      background: var(--primary);
+      opacity: 0.65;
+    }
+
+    .bar-lbl {
+      font-size: 8.5px;
+      color: var(--text-3);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* ── TIME MACHINE PAGE ── */
+    #page-tm {
+      background: var(--bg);
+      padding: 0;
+    }
+
+    #page-tm.active {
+      display: block;
+    }
+
+    .tm-scroll {
+      max-width: 680px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+    }
+
+    .tm-screen {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .tm-screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* — TM LANDING — */
+    .tm-landing {
+      padding: 28px 28px 24px;
+    }
+
+    .tm-landing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .tm-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      border: 1px solid rgba(26, 158, 143, 0.22);
+      color: var(--primary-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .tm-tag-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.25
+      }
+    }
+
+    .tm-heading {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-1);
+      margin-bottom: 8px;
+    }
+
+    .tm-heading .hl-teal {
+      color: var(--primary);
+    }
+
+    .tm-heading .hl-blue {
+      color: var(--secondary);
+    }
+
+    .tm-subheading {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 24px;
+    }
+
+    .tm-year-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 10px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .tm-year-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .tm-yr-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 8px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tm-yr-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 0 0 var(--r-md) var(--r-md);
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+
+    .tm-yr-card:hover {
+      border-color: rgba(26, 158, 143, 0.4);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tm-yr-card:hover::after,
+    .tm-yr-card.sel::after {
+      transform: scaleX(1);
+    }
+
+    .tm-yr-card.sel {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .yr-num {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-1);
+    }
+
+    .yr-qs {
+      font-size: 9px;
+      color: var(--text-3);
+      font-family: 'DM Mono', monospace;
+      margin-top: 3px;
+    }
+
+    .yr-diff {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: 'DM Mono', monospace;
+      margin-top: 6px;
+    }
+
+    .d-easy {
+      color: var(--green);
+    }
+
+    .d-medium {
+      color: var(--amber);
+    }
+
+    .d-hard {
+      color: var(--red);
+    }
+
+    .tm-info-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 13px 16px;
+      display: flex;
+      gap: 0;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tm-info-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 14px;
+      border-right: 1px solid var(--border);
+    }
+
+    .tm-info-item:first-child {
+      padding-left: 0;
+    }
+
+    .tm-info-item:last-child {
+      border-right: none;
+    }
+
+    .tm-info-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .tm-info-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    .tm-cta {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: var(--r-md);
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tm-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.12);
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+
+    .tm-cta:hover::before {
+      opacity: 1;
+    }
+
+    .tm-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(26, 158, 143, 0.3);
+    }
+
+    .tm-cta:disabled {
+      background: var(--border);
+      color: var(--text-3);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .tm-rules-box {
+      margin-top: 13px;
+      padding: 13px 15px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.85;
+    }
+
+    .tm-rules-box strong {
+      color: var(--text-1);
+      font-weight: 700;
+    }
+
+    /* — TM EXAM — */
+    #tm-exam-screen {
+      display: none;
+      flex-direction: column;
+      min-height: calc(100vh - 58px);
+    }
+
+    #tm-exam-screen.active {
+      display: flex;
+    }
+
+    .tm-exam-hdr {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 58px;
+      z-index: 40;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tm-exam-hdr-left {
+      flex: 1;
+    }
+
+    .tm-yr-tag {
+      font-size: 10px;
+      color: var(--text-3);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tm-q-prog {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-top: 1px;
+    }
+
+    .tm-timer {
+      font-family: 'DM Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1.5px solid rgba(26, 158, 143, 0.22);
+      padding: 6px 13px;
+      border-radius: var(--r-sm);
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .tm-timer.warn {
+      color: var(--red);
+      background: var(--red-light);
+      border-color: rgba(220, 38, 38, 0.25);
+      animation: pls 1s infinite;
+    }
+
+    @keyframes pls {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.5
+      }
+    }
+
+    .tm-submit-hdr {
+      padding: 7px 16px;
+      border-radius: var(--r-sm);
+      border: none;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.13s;
+    }
+
+    .tm-submit-hdr:hover {
+      background: #D45214;
+    }
+
+    .tm-progress-bar {
+      height: 3px;
+      background: var(--border);
+    }
+
+    .tm-progress-fill {
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.35s ease;
+    }
+
+    .tm-palette {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 22px;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .tm-pdot {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      font-size: 8px;
+      font-weight: 700;
+      font-family: 'DM Mono', monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.13s;
+      color: var(--text-3);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+    }
+
+    .tm-pdot:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: scale(1.08);
+    }
+
+    .tm-pdot.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .tm-pdot.marked {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .tm-pdot.current {
+      box-shadow: 0 0 0 2.5px var(--secondary);
+    }
+
+    .tm-exam-body {
+      padding: 28px 28px 16px;
+      background: var(--bg);
+    }
+
+    .tm-sec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      background: var(--secondary-light);
+      border: 1px solid rgba(59, 95, 222, 0.18);
+      padding: 3px 11px;
+      border-radius: 20px;
+      margin-bottom: 13px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .tm-q-text {
+      font-size: 15px;
+      line-height: 1.82;
+      color: var(--text-1);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .tm-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tm-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all 0.13s;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-1);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tm-opt:hover {
+      border-color: rgba(59, 95, 222, 0.35);
+      background: rgba(59, 95, 222, 0.03);
+    }
+
+    .tm-opt.sel {
+      border-color: var(--secondary);
+      background: rgba(59, 95, 222, 0.05);
+    }
+
+    .tm-opt.correct {
+      border-color: var(--green);
+      background: rgba(22, 163, 74, 0.05);
+    }
+
+    .tm-opt.wrong {
+      border-color: var(--red);
+      background: rgba(220, 38, 38, 0.04);
+    }
+
+    .opt-key {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid var(--border-2);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: 'DM Mono', monospace;
+      color: var(--text-3);
+      transition: all 0.13s;
+    }
+
+    .tm-opt.sel .opt-key {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #fff;
+    }
+
+    .tm-opt.correct .opt-key {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .tm-opt.wrong .opt-key {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .tm-exam-footer {
+      background: var(--bg);
+      padding: 8px 28px 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tm-foot-btn {
+      padding: 9px 18px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+
+    .tm-foot-btn:hover {
+      border-color: var(--border-2);
+      background: var(--bg);
+      color: var(--text-1);
+    }
+
+    .tm-foot-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .tm-foot-btn.primary {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-color: transparent;
+      color: #fff;
+      margin-left: auto;
+    }
+
+    .tm-foot-btn.primary:hover {
+      opacity: 0.9;
+    }
+
+    .tm-mark-btn {
+      padding: 9px 14px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid rgba(217, 119, 6, 0.3);
+      background: var(--amber-light);
+      color: var(--amber);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+
+    .tm-mark-btn:hover {
+      background: rgba(217, 119, 6, 0.15);
+    }
+
+    .tm-mark-btn.on {
+      background: rgba(217, 119, 6, 0.18);
+      border-color: var(--amber);
+    }
+
+    /* — TM RESULT — */
+    .tm-result {
+      padding: 24px 28px 36px;
+    }
+
+    .tm-result-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 26px 24px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tm-result-hero::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+    }
+
+    .tm-result-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -35px;
+      left: -35px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--secondary-light) 0%, transparent 70%);
+    }
+
+    .r-yr-tag {
+      font-size: 10px;
+      color: var(--text-3);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .r-score {
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text-1);
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .r-score span {
+      color: var(--text-3);
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .r-perc {
+      font-size: 12px;
+      color: var(--text-3);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .r-ranks {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .r-rank-item {
+      text-align: center;
+    }
+
+    .r-rank-lbl {
+      font-size: 9px;
+      color: var(--text-3);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .r-rank-val {
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .r-good {
+      color: var(--green);
+    }
+
+    .r-mid {
+      color: var(--amber);
+    }
+
+    .r-low {
+      color: var(--red);
+    }
+
+    .r-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .r-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .r-stat-num {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .r-stat-lbl {
+      font-size: 9px;
+      color: var(--text-3);
+      font-family: 'DM Mono', monospace;
+      margin-top: 3px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .r-section {
+      margin-bottom: 14px;
+    }
+
+    .r-sec-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 10px;
+    }
+
+    .r-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .r-sub-name {
+      font-size: 11px;
+      font-weight: 700;
+      width: 66px;
+      flex-shrink: 0;
+      color: var(--text-2);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .r-sub-track {
+      flex: 1;
+      height: 7px;
+      background: var(--bg);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .r-sub-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.85s cubic-bezier(.22, .61, .36, 1);
+    }
+
+    .r-sub-score {
+      font-size: 11px;
+      font-weight: 700;
+      width: 34px;
+      text-align: right;
+      color: var(--text-2);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .r-ai-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--r-md);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .r-ai-hdr {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 9px;
+    }
+
+    .r-ai-text {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text-2);
+    }
+
+    .r-college-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 15px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .r-col-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .r-col-row:last-child {
+      border-bottom: none;
+    }
+
+    .r-col-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    .r-pill {
+      font-size: 9.5px;
+      font-weight: 700;
+      font-family: 'DM Mono', monospace;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .pill-likely {
+      background: var(--green-light);
+      color: var(--green);
+      border: 1px solid rgba(22, 163, 74, 0.2);
+    }
+
+    .pill-possible {
+      background: var(--amber-light);
+      color: var(--amber);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+    }
+
+    .pill-unlikely {
+      background: var(--red-light);
+      color: var(--red);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+    }
+
+    /* ── FIX 1: Added .pill-reach for aspirational/out-of-reach colleges ── */
+    .pill-reach {
+      background: rgba(100, 116, 139, 0.10);
+      color: #475569;
+      border: 1px solid rgba(100, 116, 139, 0.22);
+    }
+
+    .r-back-btn {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border-2);
+      border-radius: var(--r-md);
+      background: transparent;
+      color: var(--text-2);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .r-back-btn:hover {
+      background: var(--primary-light);
+      border-color: rgba(26, 158, 143, 0.3);
+      color: var(--primary);
+    }
+
+    .loading-dots span {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin: 0 2px;
+      animation: ldots 1.2s ease infinite;
+    }
+
+    .loading-dots span:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .loading-dots span:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    @keyframes ldots {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0)
+      }
+
+      40% {
+        transform: translateY(-5px)
+      }
+    }
+
+    /* ── PLACEHOLDER PAGES ── */
+    .ph {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 10px;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .ph-icon {
+      font-size: 38px;
+      opacity: 0.45;
+    }
+
+    .ph h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    .ph p {
+      font-size: 12.5px;
+      color: var(--text-3);
+      max-width: 270px;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar">
+      <div class="sb-logo">
+        <div class="sb-logomark">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="rgba(255,255,255,0.9)" />
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="rgba(255,255,255,0.55)" />
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="rgba(255,255,255,0.55)" />
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="rgba(255,255,255,0.9)" />
+          </svg>
+        </div>
+        <div class="sb-logotext">Shaheen<br /><em>Digital Academy</em></div>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-label">Main</div>
+        <div class="sb-item active" onclick="showPage('home',this)">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path
+              d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h3a1 1 0 001-1v-3h2v3a1 1 0 001 1h3a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+          </svg>
+          Home
+        </div>
+        <div class="sb-item" onclick="showPage('rapid',this)">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"
+              clip-rule="evenodd" />
+          </svg>
+          Rapid Revision
+        </div>
+        <div class="sb-item tm-nav" onclick="showPage('tm',this)">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+              clip-rule="evenodd" />
+          </svg>
+          Time Machine
+          <span class="sb-new">NEW</span>
+        </div>
+        <div class="sb-item" onclick="showPage('learning',this)">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path
+              d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
+          </svg>
+          Learning
+        </div>
+        <div class="sb-item" onclick="showPage('exam',this)">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+            <path fill-rule="evenodd"
+              d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+              clip-rule="evenodd" />
+          </svg>
+          Exam
+        </div>
+        <div class="sb-item" onclick="showPage('oneshot',this)">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+              clip-rule="evenodd" />
+          </svg>
+          One Shot Revision
+        </div>
+        <div class="sb-item" onclick="showPage('help',this)">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
+              clip-rule="evenodd" />
+          </svg>
+          Help Center
+        </div>
+        <div class="sb-item" onclick="showPage('profile',this)">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z"
+              clip-rule="evenodd" />
+          </svg>
+          Profile
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ══ MAIN ══ -->
+    <div class="main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="tb-greet">
+          <div class="tb-welcome">Welcome Back</div>
+          <div class="tb-name">Shaheen Student 1</div>
+        </div>
+        <div class="tb-actions">
+          <button class="tb-btn tb-btn-pink">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M9.504 1.132a1 1 0 01.992 0l1.75 1a1 1 0 11-.992 1.736L10 3.152l-1.254.716a1 1 0 11-.992-1.736l1.75-1zM5.618 4.504a1 1 0 01-.372 1.364L5.016 6l.23.132a1 1 0 11-.992 1.736L4 7.723V8a1 1 0 01-2 0V6a.996.996 0 01.52-.878l1.734-.99a1 1 0 011.364.372zm8.764 0a1 1 0 011.364-.372l1.733.99A1.002 1.002 0 0118 6v2a1 1 0 11-2 0v-.277l-.254.145a1 1 0 11-.992-1.736l.23-.132-.23-.132a1 1 0 01-.372-1.364zm-7 4a1 1 0 011.364-.372L10 8.848l1.254-.716a1 1 0 11.992 1.736L11 10.58V12a1 1 0 11-2 0v-1.42l-1.246-.712a1 1 0 01-.372-1.364zM3 11a1 1 0 011 1v1.42l1.246.712a1 1 0 11-.992 1.736l-1.75-1A1 1 0 012 14v-2a1 1 0 011-1zm14 0a1 1 0 011 1v2a1 1 0 01-.504.868l-1.75 1a1 1 0 11-.992-1.736L16 13.42V12a1 1 0 011-1zm-9.618 5.504a1 1 0 011.364-.372l.254.145V16a1 1 0 112 0v.277l.254-.145a1 1 0 11.992 1.736l-1.735.992a.995.995 0 01-.992 0l-1.735-.992a1 1 0 01-.372-1.364z"
+                clip-rule="evenodd" />
+            </svg>
+            Shaheen AI
+          </button>
+          <button class="tb-btn tb-btn-blue">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                clip-rule="evenodd" />
+            </svg>
+            Search
+          </button>
+          <button class="tb-icon">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
+            </svg>
+          </button>
+          <div class="tb-avatar">SS</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page active">
+          <div class="hero-banner">
+            <div class="hero-content">
+              <div class="hero-quote">"You make a living by what you get; you make a life by what you give."</div>
+              <div class="hero-author">— Winston Churchill</div>
+            </div>
+          </div>
+          <div class="tabs-row">
+            <button class="tab-pill active">Analysis</button>
+            <button class="tab-pill">Study Plans <span class="tab-count">19</span></button>
+          </div>
+          <div class="sec-title">Your Performance</div>
+          <div class="perf-row">
+            <div class="perf-card">
+              <div class="perf-ico ico-teal"><svg width="21" height="21" viewBox="0 0 20 20" fill="white">
+                  <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                  <path fill-rule="evenodd"
+                    d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+                    clip-rule="evenodd" />
+                </svg></div>
+              <div>
+                <div class="perf-val teal">1368</div>
+                <div class="perf-lbl">Exams Attended</div>
+              </div>
+            </div>
+            <div class="perf-card">
+              <div class="perf-ico ico-blue"><svg width="21" height="21" viewBox="0 0 20 20" fill="white">
+                  <path
+                    d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
+                </svg></div>
+              <div>
+                <div class="perf-val blue">27%</div>
+                <div class="perf-lbl">Overall Score</div>
+              </div>
+            </div>
+            <div class="perf-card">
+              <div class="perf-ico ico-green"><svg width="21" height="21" viewBox="0 0 20 20" fill="white">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd" />
+                </svg></div>
+              <div>
+                <div class="perf-val green">4161<span
+                    style="font-size:13px;font-weight:500;color:var(--text-3)">/15611</span></div>
+                <div class="perf-lbl">Right Answers</div>
+              </div>
+            </div>
+          </div>
+          <div class="charts-row">
+            <div class="chart-card">
+              <div class="chart-title">Upcoming Exam</div>
+              <div class="upcoming-empty">
+                <p>There is no upcoming exam..!</p>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">Performance in last Exams</div>
+              <div class="mini-bars">
+                <div class="bar-col">
+                  <div class="bar-body" style="height:70%"></div>
+                  <div class="bar-lbl">1</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-body" style="height:85%"></div>
+                  <div class="bar-lbl">2</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-body" style="height:55%"></div>
+                  <div class="bar-lbl">3</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-body" style="height:45%"></div>
+                  <div class="bar-lbl">4</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-body" style="height:30%"></div>
+                  <div class="bar-lbl">5</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-body" style="height:15%"></div>
+                  <div class="bar-lbl">6</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-body" style="height:10%"></div>
+                  <div class="bar-lbl">7</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-body" style="height:12%"></div>
+                  <div class="bar-lbl">8</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-body" style="height:10%"></div>
+                  <div class="bar-lbl">9</div>
+                </div>
+                <div class="bar-col">
+                  <div class="bar-body" style="height:8%"></div>
+                  <div class="bar-lbl">10</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIME MACHINE PAGE -->
+        <div id="page-tm" class="page">
+          <div class="tm-scroll">
+
+            <!-- LANDING SCREEN -->
+            <div id="tm-landing" class="tm-screen active">
+              <div class="tm-landing">
+                <div class="tm-landing-header">
+                  <div class="tm-tag"><span class="tm-tag-dot"></span>NEET Time Machine</div>
+                </div>
+                <h1 class="tm-heading">Travel Back to<br /><span class="hl-teal">NEET</span> <span class="hl-blue">Past
+                    Papers</span></h1>
+                <p class="tm-subheading">Pick any past NEET year. Attempt real questions under timed conditions. See
+                  exactly where you would have ranked among millions of aspirants.</p>
+                <p class="tm-year-label">Select exam year</p>
+                <div class="tm-year-grid" id="tmYearGrid"></div>
+                <div class="tm-info-strip" id="tmInfoStrip" style="display:none">
+                  <div class="tm-info-item"><span class="tm-info-lbl">Year</span><span class="tm-info-val"
+                      id="tmInfoYear">—</span></div>
+                  <div class="tm-info-item"><span class="tm-info-lbl">Appeared</span><span class="tm-info-val"
+                      id="tmInfoAppear">—</span></div>
+                  <div class="tm-info-item"><span class="tm-info-lbl">Difficulty</span><span class="tm-info-val"
+                      id="tmInfoDiff">—</span></div>
+                  <div class="tm-info-item"><span class="tm-info-lbl">Cutoff</span><span class="tm-info-val"
+                      id="tmInfoCutoff">—</span></div>
+                </div>
+                <button class="tm-cta" id="tmCta" disabled onclick="tmStart()">Select a year to begin →</button>
+                <div class="tm-rules-box">
+                  <strong>Exam Rules</strong><br />
+                  180 questions &nbsp;·&nbsp; 3 hours &nbsp;·&nbsp; +4 correct &nbsp;·&nbsp; −1 wrong &nbsp;·&nbsp; 0
+                  skipped<br />
+                  Physics · Chemistry · Biology (Botany + Zoology)
+                </div>
+              </div>
+            </div>
+
+            <!-- EXAM SCREEN -->
+            <div id="tm-exam-screen" class="tm-screen">
+              <div class="tm-exam-hdr">
+                <div class="tm-exam-hdr-left">
+                  <div class="tm-yr-tag">NEET <span id="tmHdrYr"></span></div>
+                  <div class="tm-q-prog">Q <span id="tmQNum">1</span> / <span id="tmQTot"></span></div>
+                </div>
+                <div class="tm-timer" id="tmTimerEl">3:00:00</div>
+                <button class="tm-submit-hdr" onclick="tmSubmit()">Submit Exam</button>
+              </div>
+              <div class="tm-progress-bar">
+                <div class="tm-progress-fill" id="tmProgFill" style="width:0%"></div>
+              </div>
+              <div class="tm-palette" id="tmPalette"></div>
+              <div class="tm-exam-body">
+                <div class="tm-sec-chip" id="tmSecChip"></div>
+                <div class="tm-q-text" id="tmQText"></div>
+                <div class="tm-opts" id="tmOpts"></div>
+              </div>
+              <div class="tm-exam-footer">
+                <button class="tm-foot-btn" id="tmPrevBtn" onclick="tmNav(-1)" disabled>← Prev</button>
+                <button class="tm-mark-btn" id="tmMarkBtn" onclick="tmToggleMark()">☆ Mark for Review</button>
+                <button class="tm-foot-btn primary" id="tmNextBtn" onclick="tmNav(1)">Next →</button>
+              </div>
+            </div>
+
+            <!-- RESULT SCREEN -->
+            <div id="tm-result-screen" class="tm-screen">
+              <div class="tm-result">
+                <div class="tm-result-hero">
+                  <div class="r-yr-tag">NEET <span id="rYear"></span> — Your Result</div>
+                  <div class="r-score" id="rScore">0<span>/720</span></div>
+                  <div class="r-perc" id="rPerc">0.00 percentile</div>
+                  <div class="r-ranks">
+                    <div class="r-rank-item">
+                      <div class="r-rank-lbl">Est. Rank</div>
+                      <div class="r-rank-val" id="rRank">—</div>
+                    </div>
+                    <div class="r-rank-item">
+                      <div class="r-rank-lbl">Cutoff</div>
+                      <div class="r-rank-val" id="rCutoff">—</div>
+                    </div>
+                    <div class="r-rank-item">
+                      <div class="r-rank-lbl">Accuracy</div>
+                      <div class="r-rank-val" id="rAcc">—</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="r-stats">
+                  <div class="r-stat-card">
+                    <div class="r-stat-num" id="rC" style="color:var(--green)">0</div>
+                    <div class="r-stat-lbl">Correct</div>
+                  </div>
+                  <div class="r-stat-card">
+                    <div class="r-stat-num" id="rW" style="color:var(--red)">0</div>
+                    <div class="r-stat-lbl">Wrong</div>
+                  </div>
+                  <div class="r-stat-card">
+                    <div class="r-stat-num" id="rS" style="color:var(--text-3)">0</div>
+                    <div class="r-stat-lbl">Skipped</div>
+                  </div>
+                </div>
+                <div class="r-section">
+                  <div class="r-sec-title">Subject Breakdown</div>
+                  <div id="rSubBars"></div>
+                </div>
+                <div class="r-ai-card">
+                  <div class="r-ai-hdr">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <circle cx="6" cy="6" r="5" stroke="var(--primary)" stroke-width="1.5" />
+                      <path d="M6 3v3l2 1" stroke="var(--primary)" stroke-width="1.2" stroke-linecap="round" />
+                    </svg>
+                    AI Performance Analysis
+                  </div>
+                  <div class="r-ai-text" id="rAiText">
+                    <div class="loading-dots"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+                <div class="r-college-card" id="rColleges"></div>
+                <button class="r-back-btn" onclick="tmReset()">← Try Another Year</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PLACEHOLDER PAGES -->
+        <div id="page-rapid" class="page">
+          <div class="ph">
+            <div class="ph-icon">⚡</div>
+            <h3>Rapid Revision</h3>
+            <p>Quick-fire revision sessions for last-minute prep.</p>
+          </div>
+        </div>
+        <div id="page-learning" class="page">
+          <div class="ph">
+            <div class="ph-icon">📚</div>
+            <h3>Learning</h3>
+            <p>Structured learning modules for all NEET topics.</p>
+          </div>
+        </div>
+        <div id="page-exam" class="page">
+          <div class="ph">
+            <div class="ph-icon">📋</div>
+            <h3>Exam</h3>
+            <p>Full-length mock exams and practice tests.</p>
+          </div>
+        </div>
+        <div id="page-oneshot" class="page">
+          <div class="ph">
+            <div class="ph-icon">🎯</div>
+            <h3>One Shot Revision</h3>
+            <p>Complete chapter summaries in one focused session.</p>
+          </div>
+        </div>
+        <div id="page-help" class="page">
+          <div class="ph">
+            <div class="ph-icon">💬</div>
+            <h3>Help Center</h3>
+            <p>Get answers to your questions and support.</p>
+          </div>
+        </div>
+        <div id="page-profile" class="page">
+          <div class="ph">
+            <div class="ph-icon">👤</div>
+            <h3>Profile</h3>
+            <p>Manage your account and preferences.</p>
+          </div>
+        </div>
+
+      </div><!-- content-wrap -->
+    </div><!-- main -->
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel show" id="rightPanel">
+      <div class="rp-expert">
+        <div class="rp-expert-icon">❓</div>
+        <div class="rp-expert-info">
+          <div class="rp-expert-title">Ask Our Expert</div>
+          <div class="rp-expert-sub">Ask your doubts to our subject experts.</div>
+        </div>
+        <div class="rp-expert-arrow">›</div>
+      </div>
+      <div class="rp-tabs">
+        <button class="rp-tab active">Activities</button>
+        <button class="rp-tab">Notifications</button>
+      </div>
+      <div class="rp-act-title">Recent Activities</div>
+      <div class="rp-act-item">
+        <div class="rp-act-avatar">A</div>
+        <div>
+          <div class="rp-act-label">Login</div>
+          <div class="rp-act-time">- 02m 08s ago<br />- 01h 03m 46s ago</div>
+        </div>
+      </div>
+      <div class="rp-act-item">
+        <div class="rp-act-avatar">A</div>
+        <div>
+          <div class="rp-act-label">Logout</div>
+          <div class="rp-act-time">- 01h 13m 35s ago</div>
+        </div>
+      </div>
+      <div class="rp-act-item">
+        <div class="rp-act-avatar">A</div>
+        <div>
+          <div class="rp-act-label">Login</div>
+          <div class="rp-act-time">- 01h 14m 26s ago<br />- 01h 18m 19s ago</div>
+        </div>
+      </div>
+      <div class="rp-act-item">
+        <div class="rp-act-avatar">A</div>
+        <div>
+          <div class="rp-act-label">Descriptive</div>
+          <div class="rp-act-time">- 12h 06m 26s ago<br />- 12h 15m 36s ago<br />- 12h 15m 46s ago</div>
+        </div>
+      </div>
+      <div class="rp-act-item">
+        <div class="rp-act-avatar">A</div>
+        <div>
+          <div class="rp-act-label">Notes</div>
+          <div class="rp-act-time">- 12h 20m 44s ago<br />- 12h 20m 48s ago</div>
+        </div>
+      </div>
+    </aside>
+
+  </div><!-- shell -->
+
+  <script>
+    // ── NAVIGATION ───────────────────────────────────────────────────────────
+    function showPage(name, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.sb-item').forEach(n => n.classList.remove('active'));
+      const pg = document.getElementById('page-' + name);
+      if (pg) pg.classList.add('active');
+      if (el) el.classList.add('active');
+      document.getElementById('rightPanel').classList.toggle('show', name === 'home');
+    }
+
+    // ── DATA ─────────────────────────────────────────────────────────────────
+    const YEARS = [
+      { year: 2024, difficulty: 'hard', totalAppear: 2333297, cutoff: 162 },
+      { year: 2023, difficulty: 'hard', totalAppear: 2038596, cutoff: 137 },
+      { year: 2022, difficulty: 'medium', totalAppear: 1764571, cutoff: 117 },
+      { year: 2021, difficulty: 'medium', totalAppear: 1544275, cutoff: 138 },
+      { year: 2020, difficulty: 'medium', totalAppear: 1366945, cutoff: 147 },
+      { year: 2019, difficulty: 'easy', totalAppear: 1410755, cutoff: 134 },
+      { year: 2018, difficulty: 'easy', totalAppear: 1269922, cutoff: 119 },
+      { year: 2017, difficulty: 'medium', totalAppear: 1090085, cutoff: 131 },
+    ];
+
+    const BANK = {
+      2024: [
+        // ── PHYSICS (45) ──────────────────────────────────────────────────────
+        { sec: 'Physics', q: 'A particle executes SHM with amplitude 5 cm and time period 0.2 s. Maximum speed of the particle is:', opts: ['1.57 m/s', '0.157 m/s', '15.7 cm/s', '3.14 m/s'], ans: 0 },
+        { sec: 'Physics', q: 'The work function of sodium is 2.3 eV. Threshold wavelength for photoelectric emission is:', opts: ['539 nm', '420 nm', '600 nm', '480 nm'], ans: 0 },
+        { sec: 'Physics', q: 'Two resistors R₁ = 6Ω and R₂ = 3Ω are connected in parallel. Equivalent resistance is:', opts: ['9Ω', '2Ω', '4.5Ω', '1Ω'], ans: 1 },
+        { sec: 'Physics', q: 'A body of mass 2 kg moves at 3 m/s. A force of 6 N acts for 4 s. Final velocity is:', opts: ['9 m/s', '15 m/s', '12 m/s', '6 m/s'], ans: 1 },
+        { sec: 'Physics', q: 'de Broglie wavelength of electron accelerated through 100 V is approximately:', opts: ['1.23 Å', '12.3 Å', '0.123 Å', '123 pm'], ans: 0 },
+        { sec: 'Physics', q: 'Magnetic moment of a circular loop of radius r carrying current I is:', opts: ['Iπr', 'Iπr²', 'I·2πr', 'Ir²'], ans: 1 },
+        { sec: 'Physics', q: 'Which law states that the EMF induced is proportional to the rate of change of magnetic flux?', opts: ['Ampere\'s law', 'Gauss\'s law', 'Faraday\'s law', 'Lenz\'s law'], ans: 2 },
+        { sec: 'Physics', q: 'The SI unit of magnetic flux is:', opts: ['Tesla', 'Weber', 'Henry', 'Gauss'], ans: 1 },
+        { sec: 'Physics', q: 'A projectile is thrown at 30° to the horizontal. Its range is maximum when angle is:', opts: ['30°', '45°', '60°', '90°'], ans: 1 },
+        { sec: 'Physics', q: 'In a p-n junction diode, the depletion region has:', opts: ['Only holes', 'Only electrons', 'Both holes and electrons', 'Neither holes nor electrons'], ans: 3 },
+        { sec: 'Physics', q: 'The escape velocity from Earth\'s surface is approximately:', opts: ['7.9 km/s', '11.2 km/s', '9.8 km/s', '3×10⁸ m/s'], ans: 1 },
+        { sec: 'Physics', q: 'If the temperature of a black body doubles, the power radiated becomes:', opts: ['2 times', '4 times', '8 times', '16 times'], ans: 3 },
+        { sec: 'Physics', q: 'Which of the following has zero resistance at 0 K?', opts: ['Conductor', 'Insulator', 'Semiconductor', 'Superconductor'], ans: 3 },
+        { sec: 'Physics', q: 'Dimensional formula of Stefan\'s constant is:', opts: ['MT⁻³K⁻⁴', 'ML²T⁻³', 'MLT⁻²', 'M⁰L⁰T⁻¹'], ans: 0 },
+        { sec: 'Physics', q: 'In Young\'s double slit experiment, fringe width β is proportional to:', opts: ['1/λ', 'λ', 'λ²', '1/λ²'], ans: 1 },
+        { sec: 'Physics', q: 'A wire of resistance R is stretched to double its length. New resistance is:', opts: ['R/2', '2R', 'R/4', '4R'], ans: 3 },
+        { sec: 'Physics', q: 'The ratio of electric field intensity to magnetic field intensity has dimensions of:', opts: ['Velocity', 'Acceleration', 'Force', 'None'], ans: 0 },
+        { sec: 'Physics', q: 'Which gate gives output 1 only when both inputs are 0?', opts: ['AND', 'OR', 'NOR', 'NAND'], ans: 2 },
+        { sec: 'Physics', q: 'Bohr\'s radius of hydrogen atom (n=1) is:', opts: ['0.529 Å', '0.0529 Å', '5.29 Å', '52.9 pm'], ans: 0 },
+        { sec: 'Physics', q: 'In a transformer, if primary has 100 turns and secondary has 200 turns, and primary voltage is 110 V, secondary voltage is:', opts: ['55 V', '220 V', '110 V', '440 V'], ans: 1 },
+        { sec: 'Physics', q: 'A capacitor of 10 μF is charged to 100 V. Energy stored is:', opts: ['0.05 J', '0.1 J', '0.5 J', '0.01 J'], ans: 0 },
+        { sec: 'Physics', q: 'The velocity of electromagnetic waves in vacuum is:', opts: ['3×10⁶ m/s', '3×10⁸ m/s', '3×10¹⁰ m/s', '3×10⁴ m/s'], ans: 1 },
+        { sec: 'Physics', q: 'In photoelectric effect, stopping potential is independent of:', opts: ['Frequency of light', 'Intensity of light', 'Nature of metal', 'Work function'], ans: 1 },
+        { sec: 'Physics', q: 'A body is moving with uniform velocity. Net force on it is:', opts: ['Maximum', 'Zero', 'Minimum but non-zero', 'Equal to its weight'], ans: 1 },
+        { sec: 'Physics', q: 'The angle of dip at the magnetic equator is:', opts: ['0°', '45°', '90°', '180°'], ans: 0 },
+        { sec: 'Physics', q: 'Half-life of radioactive element is 10 days. After 30 days, fraction remaining is:', opts: ['1/2', '1/4', '1/8', '1/16'], ans: 2 },
+        { sec: 'Physics', q: 'Refractive index of glass is 1.5. Speed of light in glass is:', opts: ['2×10⁸ m/s', '1.5×10⁸ m/s', '4×10⁸ m/s', '3×10⁸ m/s'], ans: 0 },
+        { sec: 'Physics', q: 'Which colour of light has maximum wavelength?', opts: ['Violet', 'Blue', 'Red', 'Green'], ans: 2 },
+        { sec: 'Physics', q: 'Bernoulli\'s theorem is based on the law of conservation of:', opts: ['Mass', 'Momentum', 'Energy', 'Angular momentum'], ans: 2 },
+        { sec: 'Physics', q: 'An object is placed at the focus of a concave mirror. The image is formed at:', opts: ['Centre of curvature', 'Infinity', 'Focus', 'Between F and C'], ans: 1 },
+        { sec: 'Physics', q: 'The time period of a simple pendulum depends on:', opts: ['Mass of bob', 'Amplitude', 'Length and g', 'Shape of bob'], ans: 2 },
+        { sec: 'Physics', q: 'Torque is defined as the cross product of:', opts: ['Force and velocity', 'Displacement and force', 'Position vector and force', 'Mass and velocity'], ans: 2 },
+        { sec: 'Physics', q: 'Which of the following is NOT an electromagnetic wave?', opts: ['X-rays', 'Gamma rays', 'Sound waves', 'Microwaves'], ans: 2 },
+        { sec: 'Physics', q: 'The minimum energy required to remove an electron from a metal surface is called:', opts: ['Ionisation energy', 'Work function', 'Binding energy', 'Activation energy'], ans: 1 },
+        { sec: 'Physics', q: 'A galvanometer is converted to voltmeter by connecting a:', opts: ['Low resistance in series', 'High resistance in series', 'Low resistance in parallel', 'High resistance in parallel'], ans: 1 },
+        { sec: 'Physics', q: 'The image formed by a plane mirror is:', opts: ['Real and inverted', 'Virtual and erect', 'Real and erect', 'Virtual and inverted'], ans: 1 },
+        { sec: 'Physics', q: 'According to Heisenberg uncertainty principle, which pair cannot be measured simultaneously with precision?', opts: ['Position and velocity', 'Mass and velocity', 'Energy and time', 'Position and momentum'], ans: 3 },
+        { sec: 'Physics', q: 'The unit of electric dipole moment is:', opts: ['C/m', 'C·m', 'C/m²', 'N/C'], ans: 1 },
+        { sec: 'Physics', q: 'In a LCR series circuit at resonance, current is:', opts: ['Zero', 'Minimum', 'Maximum', 'Infinity'], ans: 2 },
+        { sec: 'Physics', q: 'Nuclear fission is used in:', opts: ['Solar cells', 'Nuclear reactors', 'Hydroelectric plants', 'Wind turbines'], ans: 1 },
+        { sec: 'Physics', q: 'A body of mass m moving with velocity v has kinetic energy. If velocity is doubled, KE becomes:', opts: ['2 times', '4 times', '8 times', 'Unchanged'], ans: 1 },
+        { sec: 'Physics', q: 'The phenomenon of bending of light around edges of obstacle is called:', opts: ['Refraction', 'Reflection', 'Diffraction', 'Dispersion'], ans: 2 },
+        { sec: 'Physics', q: 'Ampere is the unit of:', opts: ['Electric charge', 'Electric potential', 'Electric current', 'Electric resistance'], ans: 2 },
+        { sec: 'Physics', q: 'The coefficient of self-inductance is defined as the ratio of:', opts: ['Flux to current', 'EMF to rate of change of current', 'Both A and B', 'Neither'], ans: 2 },
+        { sec: 'Physics', q: 'Which radiation has the highest penetrating power?', opts: ['Alpha', 'Beta', 'Gamma', 'X-rays'], ans: 2 },
+
+        // ── CHEMISTRY (45) ───────────────────────────────────────────────────
+        { sec: 'Chemistry', q: 'Which is the strongest nucleophile in polar protic solvent?', opts: ['F⁻', 'Cl⁻', 'Br⁻', 'I⁻'], ans: 3 },
+        { sec: 'Chemistry', q: 'IUPAC name of CH₃–CH(OH)–COOH is:', opts: ['2-hydroxypropanoic acid', '3-hydroxypropanoic acid', 'Lactic acid', 'Propionic acid'], ans: 0 },
+        { sec: 'Chemistry', q: 'Hybridisation of carbon in CO₂ is:', opts: ['sp³', 'sp²', 'sp', 'dsp²'], ans: 2 },
+        { sec: 'Chemistry', q: 'Which has the highest electron affinity?', opts: ['F', 'Cl', 'Br', 'I'], ans: 1 },
+        { sec: 'Chemistry', q: 'Number of sigma bonds in benzene is:', opts: ['6', '9', '12', '3'], ans: 2 },
+        { sec: 'Chemistry', q: 'Crystalline solids are anisotropic because:', opts: ['Sharp melting points', 'Arrangement differs in different directions', 'They are hard', 'They have definite shape'], ans: 1 },
+        { sec: 'Chemistry', q: 'Oxidation state of Mn in KMnO₄ is:', opts: ['+5', '+6', '+7', '+4'], ans: 2 },
+        { sec: 'Chemistry', q: 'Reaction of alkene with HBr in presence of peroxide follows:', opts: ['Markovnikov rule', 'Anti-Markovnikov rule', 'SN1 mechanism', 'SN2 mechanism'], ans: 1 },
+        { sec: 'Chemistry', q: 'Colloid formed when liquid is dispersed in solid:', opts: ['Sol', 'Gel', 'Emulsion', 'Aerosol'], ans: 1 },
+        { sec: 'Chemistry', q: 'Nitric acid reacts with copper to give:', opts: ['Cu(NO₃)₂ + NO + H₂O (dilute)', 'Cu(NO₃)₂ + NO₂ + H₂O (conc.)', 'Both depending on concentration', 'Neither'], ans: 2 },
+        { sec: 'Chemistry', q: 'Which of the following is a lyophilic colloid?', opts: ['Gold sol', 'As₂S₃ sol', 'Starch sol', 'Fe(OH)₃ sol'], ans: 2 },
+        { sec: 'Chemistry', q: 'The number of moles of electrons in 96500 C charge is:', opts: ['1 mol', '2 mol', '0.5 mol', '96500 mol'], ans: 0 },
+        { sec: 'Chemistry', q: 'The IUPAC name of acetone is:', opts: ['Propan-1-one', 'Propan-2-one', 'Ethanal', 'Ethanone'], ans: 1 },
+        { sec: 'Chemistry', q: 'Which of the following has the highest boiling point?', opts: ['n-butane', 'Isobutane', 'n-pentane', 'Isopentane'], ans: 2 },
+        { sec: 'Chemistry', q: 'The bond angle in NH₃ is approximately:', opts: ['109.5°', '107°', '104.5°', '120°'], ans: 1 },
+        { sec: 'Chemistry', q: 'Aldol condensation is given by:', opts: ['Formic acid', 'Acetaldehyde', 'Benzaldehyde', 'Chloroform'], ans: 1 },
+        { sec: 'Chemistry', q: 'Which gas is produced when bleaching powder reacts with CO₂?', opts: ['Cl₂', 'O₂', 'SO₂', 'HCl'], ans: 0 },
+        { sec: 'Chemistry', q: 'In SN2 reaction, the nucleophile attacks from:', opts: ['Same side as leaving group', 'Opposite side of leaving group', 'Either side', 'Top of the molecule'], ans: 1 },
+        { sec: 'Chemistry', q: 'Coordination number of Na⁺ in NaCl crystal is:', opts: ['4', '6', '8', '12'], ans: 1 },
+        { sec: 'Chemistry', q: 'Which of the following is NOT a colligative property?', opts: ['Osmotic pressure', 'Elevation of boiling point', 'Optical activity', 'Depression of freezing point'], ans: 2 },
+        { sec: 'Chemistry', q: 'The compound that gives positive Fehling\'s test is:', opts: ['Glucose', 'Sucrose', 'Starch', 'Cellulose'], ans: 0 },
+        { sec: 'Chemistry', q: 'Tranquillisers are drugs that act on the:', opts: ['Central nervous system', 'Digestive system', 'Respiratory system', 'Circulatory system'], ans: 0 },
+        { sec: 'Chemistry', q: 'The first ionization energy is highest for:', opts: ['Na', 'Mg', 'Al', 'Ne'], ans: 3 },
+        { sec: 'Chemistry', q: 'Which catalyst is used in contact process for H₂SO₄ manufacture?', opts: ['Fe', 'V₂O₅', 'Pt', 'Ni'], ans: 1 },
+        { sec: 'Chemistry', q: 'Nylon-6,6 is formed by condensation polymerisation of:', opts: ['Adipic acid and hexamethylene diamine', 'Caprolactam', 'Glycine and alanine', 'Ethylene glycol and terephthalic acid'], ans: 0 },
+        { sec: 'Chemistry', q: 'Which of the following is an example of a biodegradable polymer?', opts: ['PVC', 'Nylon-6', 'PHBV', 'Teflon'], ans: 2 },
+        { sec: 'Chemistry', q: 'The van\'t Hoff factor for Na₂SO₄ (complete dissociation) is:', opts: ['1', '2', '3', '4'], ans: 2 },
+        { sec: 'Chemistry', q: 'Lucas test distinguishes between:', opts: ['Primary and secondary alcohols', 'Alcohols and phenols', 'Aldehydes and ketones', 'Primary, secondary, and tertiary alcohols'], ans: 3 },
+        { sec: 'Chemistry', q: 'Which metal is extracted by electrolytic reduction?', opts: ['Iron', 'Copper', 'Aluminium', 'Silver'], ans: 2 },
+        { sec: 'Chemistry', q: 'Diazotization involves reaction of primary aromatic amine with:', opts: ['NaNO₂/HCl at 0-5°C', 'NaNO₃/HCl at 0-5°C', 'NaNO₂/H₂SO₄ above 10°C', 'HNO₃ at 0°C'], ans: 0 },
+        { sec: 'Chemistry', q: 'Which of the following is the correct order of acidic strength of oxides of chlorine?', opts: ['HClO < HClO₂ < HClO₃ < HClO₄', 'HClO₄ < HClO₃ < HClO₂ < HClO', 'HClO₂ < HClO < HClO₃ < HClO₄', 'HClO₄ < HClO < HClO₂ < HClO₃'], ans: 0 },
+        { sec: 'Chemistry', q: 'The half-life of a first-order reaction is:', opts: ['Dependent on initial concentration', 'Independent of initial concentration', 'Proportional to concentration', 'Inversely proportional to rate constant'], ans: 1 },
+        { sec: 'Chemistry', q: 'Which of the following is a Zwitterion?', opts: ['Glucose', 'Amino acid', 'Fatty acid', 'Nucleotide'], ans: 1 },
+        { sec: 'Chemistry', q: 'Froth flotation process is used for concentration of:', opts: ['Oxide ores', 'Sulphide ores', 'Carbonate ores', 'Halide ores'], ans: 1 },
+        { sec: 'Chemistry', q: 'The octahedral shape in coordination compounds corresponds to hybridisation:', opts: ['sp³', 'sp³d', 'sp³d²', 'dsp²'], ans: 2 },
+        { sec: 'Chemistry', q: 'Which of the following forms hydrogen bonds with water?', opts: ['CH₄', 'C₂H₆', 'CH₃OH', 'C₃H₈'], ans: 2 },
+        { sec: 'Chemistry', q: 'The compound with maximum dipole moment among CH₄, CCl₄, CHCl₃, CCl₂F₂ is:', opts: ['CH₄', 'CCl₄', 'CHCl₃', 'CCl₂F₂'], ans: 2 },
+        { sec: 'Chemistry', q: 'In electrochemistry, standard hydrogen electrode has EMF of:', opts: ['+1.0 V', '-1.0 V', '0.0 V', '+0.5 V'], ans: 2 },
+        { sec: 'Chemistry', q: 'Which of the following is not used as a fuel cell?', opts: ['H₂-O₂', 'CH₄-O₂', 'Zn-MnO₂', 'Methanol-O₂'], ans: 2 },
+        { sec: 'Chemistry', q: 'Bakelite is obtained by the reaction of phenol with:', opts: ['Acetaldehyde', 'Formaldehyde', 'Acetone', 'Benzaldehyde'], ans: 1 },
+        { sec: 'Chemistry', q: 'The degree of unsaturation (DBE) of C₆H₅NO₂ is:', opts: ['4', '5', '6', '7'], ans: 2 },
+        { sec: 'Chemistry', q: 'Which of the following has sp hybridization?', opts: ['BeCl₂', 'BF₃', 'PCl₅', 'SF₆'], ans: 0 },
+        { sec: 'Chemistry', q: 'The reaction of chlorobenzene with NaOH at 300°C and high pressure gives:', opts: ['Phenol', 'Benzene', 'Benzoic acid', 'Aniline'], ans: 0 },
+        { sec: 'Chemistry', q: 'The process of obtaining a metal from its ore by reduction is called:', opts: ['Calcination', 'Roasting', 'Smelting', 'Leaching'], ans: 2 },
+        { sec: 'Chemistry', q: 'Which of the following is used as a preservative in food?', opts: ['Saccharin', 'Sodium benzoate', 'Aspartame', 'BHT'], ans: 1 },
+
+        // ── BIOLOGY (90) ─────────────────────────────────────────────────────
+        { sec: 'Biology', q: 'The term "codon" refers to:', opts: ['Sequence of 3 bases on mRNA', 'Sequence of 3 bases on tRNA', 'Sequence on DNA template', 'Anticodon loop'], ans: 0 },
+        { sec: 'Biology', q: 'Which hormone is called the "emergency hormone"?', opts: ['Thyroxine', 'Insulin', 'Adrenaline', 'Cortisol'], ans: 2 },
+        { sec: 'Biology', q: 'Which enzyme is used in restriction digestion of DNA?', opts: ['DNA polymerase', 'Restriction endonuclease', 'Ligase', 'Helicase'], ans: 1 },
+        { sec: 'Biology', q: 'The powerhouse of the cell is:', opts: ['Nucleus', 'Mitochondria', 'Ribosome', 'Golgi apparatus'], ans: 1 },
+        { sec: 'Biology', q: 'Which plant hormone promotes fruit ripening?', opts: ['Gibberellin', 'Auxin', 'Cytokinin', 'Ethylene'], ans: 3 },
+        { sec: 'Biology', q: 'Assertion: DNA is double-stranded. Reason: Complementary bases form hydrogen bonds.', opts: ['Both A and R true, R explains A', 'Both true, R does not explain A', 'A true R false', 'A false R true'], ans: 0 },
+        { sec: 'Biology', q: 'Lymph differs from blood in that lymph:', opts: ['Has no RBC', 'Has no WBC', 'Has no platelets', 'Carries CO₂ only'], ans: 0 },
+        { sec: 'Biology', q: 'CO₂ is fixed initially in C₄ plants into:', opts: ['3-PGA', 'OAA', 'RuBP', 'Glucose'], ans: 1 },
+        { sec: 'Biology', q: 'Meiosis II is essentially similar to:', opts: ['Mitosis', 'Meiosis I', 'Replication', 'None of these'], ans: 0 },
+        { sec: 'Biology', q: 'The "operon concept" was proposed by:', opts: ['Watson and Crick', 'Jacob and Monod', 'Mendel', 'Beadle and Tatum'], ans: 1 },
+        { sec: 'Biology', q: 'Which chamber of heart has the thickest wall?', opts: ['Right atrium', 'Left atrium', 'Right ventricle', 'Left ventricle'], ans: 3 },
+        { sec: 'Biology', q: 'Site of protein synthesis in a cell is:', opts: ['Nucleus', 'Mitochondria', 'Ribosome', 'Lysosome'], ans: 2 },
+        { sec: 'Biology', q: 'Which phytohormone promotes cell division?', opts: ['Auxin', 'Cytokinin', 'ABA', 'Ethylene'], ans: 1 },
+        { sec: 'Biology', q: 'Blood group is determined by which type of inheritance?', opts: ['Incomplete dominance', 'Co-dominance', 'Epistasis', 'Linked genes'], ans: 1 },
+        { sec: 'Biology', q: 'The enzyme DNA gyrase is a type of:', opts: ['Helicase', 'Topoisomerase', 'Polymerase', 'Ligase'], ans: 1 },
+        { sec: 'Biology', q: 'Which is NOT a component of phloem?', opts: ['Sieve tube', 'Companion cell', 'Tracheids', 'Phloem parenchyma'], ans: 2 },
+        { sec: 'Biology', q: 'Gram-negative bacteria have how many membranes?', opts: ['1', '2', '3', '0'], ans: 1 },
+        { sec: 'Biology', q: 'Which vitamin is synthesized by bacteria in the human gut?', opts: ['Vitamin A', 'Vitamin B12', 'Vitamin C', 'Vitamin D'], ans: 1 },
+        { sec: 'Biology', q: 'The Calvin cycle occurs in which part of the chloroplast?', opts: ['Thylakoid membrane', 'Grana', 'Stroma', 'Outer membrane'], ans: 2 },
+        { sec: 'Biology', q: 'Amniocentesis detects:', opts: ['Heart defects', 'Chromosomal abnormalities', 'Blood group', 'Eye colour'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following is a vestigial organ in humans?', opts: ['Appendix', 'Liver', 'Kidney', 'Heart'], ans: 0 },
+        { sec: 'Biology', q: 'Crossing over occurs during which stage of meiosis?', opts: ['Zygotene', 'Pachytene', 'Diplotene', 'Diakinesis'], ans: 1 },
+        { sec: 'Biology', q: 'The enzyme that joins Okazaki fragments is:', opts: ['Primase', 'Helicase', 'DNA Ligase', 'DNA Polymerase I'], ans: 2 },
+        { sec: 'Biology', q: 'Which of the following is a G-protein coupled receptor response pathway?', opts: ['JAK-STAT', 'cAMP pathway', 'Ras-MAPK', 'Wnt pathway'], ans: 1 },
+        { sec: 'Biology', q: 'In Mendel\'s dihybrid cross, ratio of phenotypes in F2 is:', opts: ['9:3:3:1', '3:1', '1:2:1', '1:1:1:1'], ans: 0 },
+        { sec: 'Biology', q: 'Which of the following acts as a secondary messenger?', opts: ['ATP', 'cAMP', 'ADP', 'GTP'], ans: 1 },
+        { sec: 'Biology', q: 'Biolistic method is used for:', opts: ['Hybridization', 'Gene transfer in plants', 'Tissue culture', 'Cloning animals'], ans: 1 },
+        { sec: 'Biology', q: 'Which part of the brain controls body temperature?', opts: ['Cerebrum', 'Hypothalamus', 'Medulla oblongata', 'Cerebellum'], ans: 1 },
+        { sec: 'Biology', q: 'The universal recipient blood group is:', opts: ['A', 'B', 'O', 'AB'], ans: 3 },
+        { sec: 'Biology', q: 'Parturition in humans is triggered by:', opts: ['Oxytocin', 'Progesterone', 'Oestrogen', 'LH'], ans: 0 },
+        { sec: 'Biology', q: 'ECG records the electrical activity of:', opts: ['Brain', 'Heart', 'Kidney', 'Liver'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following is an example of innate immunity?', opts: ['Antibody production', 'Natural killer cells', 'Vaccination', 'Memory B cells'], ans: 1 },
+        { sec: 'Biology', q: 'Which photosystem contains P700 reaction centre?', opts: ['Photosystem I', 'Photosystem II', 'Both', 'Neither'], ans: 0 },
+        { sec: 'Biology', q: 'The causative agent of kala-azar is:', opts: ['Plasmodium', 'Leishmania', 'Trypanosoma', 'Entamoeba'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following is a totipotent cell?', opts: ['RBC', 'Zygote', 'Neuron', 'Muscle cell'], ans: 1 },
+        { sec: 'Biology', q: 'The bond between two amino acids is called:', opts: ['Glycosidic bond', 'Peptide bond', 'Phosphodiester bond', 'Hydrogen bond'], ans: 1 },
+        { sec: 'Biology', q: 'Henle\'s loop is found in:', opts: ['Heart', 'Kidney', 'Liver', 'Lungs'], ans: 1 },
+        { sec: 'Biology', q: 'The process of conversion of glucose to pyruvate is called:', opts: ['Krebs cycle', 'Glycolysis', 'Fermentation', 'Oxidative phosphorylation'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following is the largest cell in the human body?', opts: ['Neuron', 'Ovum', 'RBC', 'Hepatocyte'], ans: 1 },
+        { sec: 'Biology', q: 'The hormone that regulates blood calcium levels is:', opts: ['Insulin', 'Parathormone', 'Thyroxine', 'Glucagon'], ans: 1 },
+        { sec: 'Biology', q: 'The lac operon is induced by:', opts: ['Glucose', 'Lactose', 'Galactose', 'Sucrose'], ans: 1 },
+        { sec: 'Biology', q: 'Which type of RNA carries amino acids to ribosomes?', opts: ['mRNA', 'rRNA', 'tRNA', 'hnRNA'], ans: 2 },
+        { sec: 'Biology', q: 'What is the ploidy of the endosperm in angiosperms?', opts: ['Haploid (n)', 'Diploid (2n)', 'Triploid (3n)', 'Tetraploid (4n)'], ans: 2 },
+        { sec: 'Biology', q: 'Which cell organelle is absent in prokaryotes?', opts: ['Cell wall', 'Ribosomes', 'Mitochondria', 'Plasma membrane'], ans: 2 },
+        { sec: 'Biology', q: 'Penicillin acts by inhibiting:', opts: ['Protein synthesis', 'DNA replication', 'Cell wall synthesis', 'RNA synthesis'], ans: 2 },
+        { sec: 'Biology', q: 'Which of the following is an autoimmune disease?', opts: ['AIDS', 'Diabetes mellitus type 1', 'Tuberculosis', 'Malaria'], ans: 1 },
+        { sec: 'Biology', q: 'The biological name of mango is:', opts: ['Mangifera indica', 'Mangifera mango', 'Magnifera indica', 'Mangifera magnifica'], ans: 0 },
+        { sec: 'Biology', q: 'The concept of "survival of the fittest" was given by:', opts: ['Darwin', 'Lamarck', 'Mendel', 'De Vries'], ans: 0 },
+        { sec: 'Biology', q: 'Which of the following organisms is used to produce insulin in biotechnology?', opts: ['Saccharomyces cerevisiae', 'Escherichia coli', 'Agrobacterium tumefaciens', 'Bacillus thuringiensis'], ans: 1 },
+        { sec: 'Biology', q: 'The nitrogenous base NOT found in DNA is:', opts: ['Adenine', 'Uracil', 'Guanine', 'Cytosine'], ans: 1 },
+        { sec: 'Biology', q: 'Hardy-Weinberg equilibrium is disturbed by:', opts: ['Large population', 'Random mating', 'No mutation', 'Natural selection'], ans: 3 },
+        { sec: 'Biology', q: 'Which hormone is responsible for "fight or flight" response?', opts: ['Cortisol', 'Adrenaline', 'Thyroxine', 'Oxytocin'], ans: 1 },
+        { sec: 'Biology', q: 'The respiratory quotient (RQ) for fats is:', opts: ['1.0', '0.7', '0.9', '1.2'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following is NOT a greenhouse gas?', opts: ['CO₂', 'CH₄', 'N₂', 'N₂O'], ans: 2 },
+        { sec: 'Biology', q: 'The structural and functional unit of kidney is:', opts: ['Nephron', 'Glomerulus', 'Bowman\'s capsule', 'Collecting duct'], ans: 0 },
+        { sec: 'Biology', q: 'Which of the following is used as a vector in recombinant DNA technology?', opts: ['Plasmid', 'Ribosome', 'Mitochondria', 'Lysosome'], ans: 0 },
+        { sec: 'Biology', q: 'Apomixis is the development of seeds without:', opts: ['Pollination', 'Fertilization', 'Germination', 'Water'], ans: 1 },
+        { sec: 'Biology', q: 'The main buffer system in human blood is:', opts: ['Phosphate buffer', 'Bicarbonate buffer', 'Protein buffer', 'Haemoglobin buffer'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following is an example of a community-level interaction?', opts: ['Competition', 'Predation', 'Mutualism', 'All of the above'], ans: 3 },
+        { sec: 'Biology', q: 'The enzyme responsible for transcription is:', opts: ['DNA polymerase', 'RNA polymerase', 'Helicase', 'Ligase'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following is a correct statement about cancer cells?', opts: ['They have contact inhibition', 'They undergo unlimited division', 'They are always benign', 'They cannot metastasise'], ans: 1 },
+        { sec: 'Biology', q: 'Assertion: Biodiversity hotspots have high species richness. Reason: They are threatened by human activities.', opts: ['Both A and R are true, R explains A', 'Both A and R are true, R does not explain A', 'A is true, R is false', 'A is false, R is true'], ans: 0 },
+        { sec: 'Biology', q: 'ETS (electron transport system) is located in:', opts: ['Cytoplasm', 'Inner mitochondrial membrane', 'Outer mitochondrial membrane', 'Nucleus'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following correctly represents the sex chromosomes of a human male?', opts: ['XX', 'XY', 'XO', 'YY'], ans: 1 },
+        { sec: 'Biology', q: 'The antibiotic streptomycin is obtained from:', opts: ['Penicillium', 'Streptomyces', 'Bacillus', 'Aspergillus'], ans: 1 },
+        { sec: 'Biology', q: 'Which plant is used in the treatment of Alzheimer\'s disease?', opts: ['Cinchona', 'Rauwolfia', 'Belladonna', 'Papaver'], ans: 1 },
+        { sec: 'Biology', q: 'The clonal selection theory is related to:', opts: ['Innate immunity', 'Acquired immunity', 'Both', 'Autoimmunity'], ans: 1 },
+        { sec: 'Biology', q: 'What is the role of restriction enzymes in genetic engineering?', opts: ['Join DNA fragments', 'Cut DNA at specific sites', 'Replicate DNA', 'Transcribe DNA'], ans: 1 },
+        { sec: 'Biology', q: 'The Bt toxin from Bacillus thuringiensis is effective against:', opts: ['Fungi', 'Bacteria', 'Insect larvae', 'Viruses'], ans: 2 },
+        { sec: 'Biology', q: 'The primary productivity is highest in which ecosystem?', opts: ['Desert', 'Tundra', 'Tropical rainforest', 'Open ocean'], ans: 2 },
+        { sec: 'Biology', q: 'Turner\'s syndrome is caused by:', opts: ['Extra X chromosome', 'Missing X chromosome', 'Extra Y chromosome', 'Trisomy 21'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following is a correct definition of allele?', opts: ['Identical forms of gene', 'Alternative forms of a gene at same locus', 'Gene located on different chromosomes', 'Non-functional gene'], ans: 1 },
+        { sec: 'Biology', q: 'The role of plasmid in a bacterium is:', opts: ['Cell wall synthesis', 'Carry essential genes for survival only', 'Carry extra non-essential genes', 'Carry ribosomal genes'], ans: 2 },
+        { sec: 'Biology', q: 'Which of the following is an example of ex-situ conservation?', opts: ['Biosphere reserves', 'National parks', 'Zoological parks', 'Wildlife sanctuaries'], ans: 2 },
+        { sec: 'Biology', q: 'In eukaryotes, the site of glycolysis is:', opts: ['Mitochondria', 'Nucleus', 'Cytoplasm', 'Chloroplast'], ans: 2 },
+        { sec: 'Biology', q: 'The process by which plants absorb water from soil is mainly by:', opts: ['Active transport', 'Osmosis', 'Diffusion', 'Imbibition'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following does NOT contain DNA?', opts: ['Mitochondria', 'Nucleus', 'Chloroplast', 'Ribosome'], ans: 3 },
+        { sec: 'Biology', q: 'The function of guard cells is to:', opts: ['Photosynthesis', 'Regulate opening and closing of stomata', 'Absorb water', 'Transport minerals'], ans: 1 },
+        { sec: 'Biology', q: 'Which hormone promotes secondary sexual characters in males?', opts: ['Oestrogen', 'Progesterone', 'Testosterone', 'FSH'], ans: 2 },
+        { sec: 'Biology', q: 'The zona pellucida is a covering of:', opts: ['Egg cell', 'Sperm', 'Zygote', 'Embryo'], ans: 0 },
+        { sec: 'Biology', q: 'Which of the following is the correct sequence in taxonomic hierarchy?', opts: ['Species → Genus → Family → Order → Class → Phylum → Kingdom', 'Kingdom → Class → Phylum → Order → Family → Genus → Species', 'Kingdom → Phylum → Class → Order → Family → Genus → Species', 'Species → Family → Order → Genus → Class → Phylum → Kingdom'], ans: 2 },
+        { sec: 'Biology', q: 'Which of the following is a monogenic disorder?', opts: ['Down syndrome', 'Sickle cell anaemia', 'Klinefelter\'s syndrome', 'Colour blindness'], ans: 1 },
+        { sec: 'Biology', q: 'The process of conversion of NO₃⁻ back to N₂ is called:', opts: ['Nitrification', 'Denitrification', 'Nitrogen fixation', 'Ammonification'], ans: 1 },
+        { sec: 'Biology', q: 'Which RNA has the anticodon?', opts: ['mRNA', 'rRNA', 'tRNA', 'snRNA'], ans: 2 },
+        { sec: 'Biology', q: 'The "Golden Rice" is enriched with:', opts: ['Vitamin C', 'Vitamin A (beta-carotene)', 'Iron', 'Proteins'], ans: 1 },
+        { sec: 'Biology', q: 'Which of the following is the site of light reaction in photosynthesis?', opts: ['Stroma', 'Thylakoid membrane', 'Matrix', 'Cytoplasm'], ans: 1 },
+        { sec: 'Biology', q: 'Colostrum contains which immunoglobulin?', opts: ['IgG', 'IgM', 'IgA', 'IgE'], ans: 2 },
+        { sec: 'Biology', q: 'The concept of "species" as the basic unit of classification was given by:', opts: ['Linnaeus', 'Darwin', 'John Ray', 'Aristotle'], ans: 2 },
+        { sec: 'Biology', q: 'Which part of the brain is responsible for balance and coordination?', opts: ['Cerebrum', 'Cerebellum', 'Hypothalamus', 'Pons'], ans: 1 },
+        { sec: 'Biology', q: 'Bioreactor is used for:', opts: ['Making food products', 'Large-scale production of biological products', 'DNA fingerprinting', 'Gene cloning'], ans: 1 },
+      ]
+    };
+    // Other years share the 2024 question bank for demo purposes
+    for (const y of YEARS) if (!BANK[y.year]) BANK[y.year] = BANK[2024].map(q => ({ ...q }));
+
+    // ── STATE ────────────────────────────────────────────────────────────────
+    let sel = null, curQ = 0, answers = {}, marked = {}, timerInt = null, secsLeft = 10800, qs = [];
+
+    // ── YEAR GRID ────────────────────────────────────────────────────────────
+    function buildGrid() {
+      const g = document.getElementById('tmYearGrid'); g.innerHTML = '';
+      YEARS.forEach(y => {
+        const d = document.createElement('div');
+        d.className = 'tm-yr-card'; d.dataset.year = y.year;
+        d.innerHTML = `<div class="yr-num">${y.year}</div><div class="yr-qs">180 Qs</div><div class="yr-diff d-${y.difficulty}">${y.difficulty}</div>`;
+        d.onclick = () => selectYear(y, d);
+        g.appendChild(d);
+      });
+    }
+
+    function selectYear(y, el) {
+      document.querySelectorAll('.tm-yr-card').forEach(c => c.classList.remove('sel'));
+      el.classList.add('sel'); sel = y;
+      const strip = document.getElementById('tmInfoStrip'); strip.style.display = 'flex';
+      document.getElementById('tmInfoYear').textContent = y.year;
+      document.getElementById('tmInfoAppear').textContent = (y.totalAppear / 100000).toFixed(1) + 'L';
+      document.getElementById('tmInfoDiff').textContent = y.difficulty;
+      document.getElementById('tmInfoCutoff').textContent = y.cutoff;
+      const btn = document.getElementById('tmCta');
+      btn.disabled = false; btn.textContent = `Start NEET ${y.year} →`;
+    }
+
+    function tmStart() {
+      if (!sel) return;
+      qs = BANK[sel.year] || BANK[2024];
+      answers = {}; marked = {}; curQ = 0; secsLeft = 10800;
+      document.getElementById('tmHdrYr').textContent = sel.year;
+      document.getElementById('tmQTot').textContent = qs.length;
+      buildPalette(); renderQ(); runTimer();
+      tmShow('tm-exam-screen');
+    }
+
+    function buildPalette() {
+      const s = document.getElementById('tmPalette'); s.innerHTML = '';
+      for (let i = 0; i < qs.length; i++) {
+        const d = document.createElement('div');
+        d.className = 'tm-pdot'; d.id = `pd${i}`; d.textContent = i + 1;
+        d.onclick = () => { curQ = i; renderQ(); };
+        s.appendChild(d);
+      }
+    }
+
+    function updatePalette() {
+      for (let i = 0; i < qs.length; i++) {
+        const d = document.getElementById(`pd${i}`); if (!d) continue;
+        d.className = 'tm-pdot';
+        if (marked[i]) d.classList.add('marked');
+        else if (answers[i] !== undefined) d.classList.add('answered');
+        if (i === curQ) d.classList.add('current');
+      }
+    }
+
+    function renderQ() {
+      const q = qs[curQ];
+      document.getElementById('tmQNum').textContent = curQ + 1;
+      document.getElementById('tmSecChip').textContent = q.sec;
+      document.getElementById('tmQText').textContent = q.q;
+      const o = document.getElementById('tmOpts'); o.innerHTML = '';
+      ['A', 'B', 'C', 'D'].forEach((l, i) => {
+        const div = document.createElement('div');
+        div.className = 'tm-opt' + (answers[curQ] === i ? ' sel' : '');
+        div.innerHTML = `<div class="opt-key">${l}</div><div>${q.opts[i]}</div>`;
+        div.onclick = () => { answers[curQ] = i; renderQ(); };
+        o.appendChild(div);
+      });
+      const mb = document.getElementById('tmMarkBtn');
+      mb.classList.toggle('on', !!marked[curQ]);
+      mb.textContent = marked[curQ] ? '★ Marked for Review' : '☆ Mark for Review';
+      document.getElementById('tmPrevBtn').disabled = curQ === 0;
+      const nb = document.getElementById('tmNextBtn');
+      if (curQ === qs.length - 1) { nb.textContent = 'Submit →'; nb.onclick = tmSubmit; }
+      else { nb.textContent = 'Next →'; nb.onclick = () => tmNav(1); }
+      document.getElementById('tmProgFill').style.width = ((curQ + 1) / qs.length * 100) + '%';
+      updatePalette();
+    }
+
+    function tmNav(d) { curQ = Math.max(0, Math.min(qs.length - 1, curQ + d)); renderQ(); }
+    function tmToggleMark() { marked[curQ] = !marked[curQ]; renderQ(); }
+
+    function runTimer() {
+      clearInterval(timerInt);
+      timerInt = setInterval(() => {
+        secsLeft--;
+        const h = Math.floor(secsLeft / 3600), m = Math.floor((secsLeft % 3600) / 60), s = secsLeft % 60;
+        const el = document.getElementById('tmTimerEl');
+        el.textContent = `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        el.classList.toggle('warn', secsLeft <= 300);
+        if (secsLeft <= 0) tmSubmit();
+      }, 1000);
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // NEET 2024 PREDICTION ENGINE
+    // ════════════════════════════════════════════════════════════════════════
+
+    const TOTAL_CANDIDATES = 2333162;
+
+    const RANK_BANDS = [
+      { marks_min: 715, marks_max: 720, rank_min: 1, rank_max: 17 },
+      { marks_min: 700, marks_max: 714, rank_min: 18, rank_max: 2250 },
+      { marks_min: 690, marks_max: 699, rank_min: 2251, rank_max: 4400 },
+      { marks_min: 675, marks_max: 689, rank_min: 4401, rank_max: 17800 },
+      { marks_min: 656, marks_max: 674, rank_min: 17801, rank_max: 25500 },
+      { marks_min: 638, marks_max: 655, rank_min: 25501, rank_max: 40116 },
+      { marks_min: 630, marks_max: 637, rank_min: 40117, rank_max: 47810 },
+      { marks_min: 615, marks_max: 629, rank_min: 47811, rank_max: 65000 },
+      { marks_min: 606, marks_max: 614, rank_min: 65001, rank_max: 70000 },
+      { marks_min: 591, marks_max: 605, rank_min: 70001, rank_max: 91527 },
+      { marks_min: 550, marks_max: 590, rank_min: 91528, rank_max: 209000 },
+      { marks_min: 500, marks_max: 549, rank_min: 209001, rank_max: 285550 },
+      { marks_min: 451, marks_max: 499, rank_min: 285551, rank_max: 351425 },
+      { marks_min: 414, marks_max: 450, rank_min: 351426, rank_max: 420000 },
+      { marks_min: 380, marks_max: 413, rank_min: 420001, rank_max: 657138 },
+      { marks_min: 287, marks_max: 379, rank_min: 657139, rank_max: 774559 },
+      { marks_min: 251, marks_max: 286, rank_min: 774560, rank_max: 1200000 },
+      { marks_min: 142, marks_max: 250, rank_min: 1200001, rank_max: TOTAL_CANDIDATES },
+      { marks_min: 0, marks_max: 141, rank_min: TOTAL_CANDIDATES, rank_max: TOTAL_CANDIDATES },
+    ];
+
+    const COLLEGE_CUTOFFS = [
+      { name: 'AIIMS New Delhi', state: 'Delhi', type: 'AIIMS', closing_rank: 50 },
+      { name: 'Maulana Azad Medical College', state: 'Delhi', type: 'Central', closing_rank: 150 },
+      { name: 'VMMC & Safdarjung Hospital', state: 'Delhi', type: 'Central', closing_rank: 200 },
+      { name: 'JIPMER Puducherry', state: 'Puducherry', type: 'Central', closing_rank: 300 },
+      { name: 'AIIMS Jodhpur', state: 'Rajasthan', type: 'AIIMS', closing_rank: 400 },
+      { name: 'AIIMS Bhopal', state: 'MP', type: 'AIIMS', closing_rank: 600 },
+      { name: 'AIIMS Rishikesh', state: 'Uttarakhand', type: 'AIIMS', closing_rank: 850 },
+      { name: 'Lady Hardinge Medical College', state: 'Delhi', type: 'Central', closing_rank: 700 },
+      { name: 'AIIMS Patna', state: 'Bihar', type: 'AIIMS', closing_rank: 1200 },
+      { name: 'University College of Medical Sci.', state: 'Delhi', type: 'State_Govt', closing_rank: 900 },
+      { name: 'AIIMS Bhubaneswar', state: 'Odisha', type: 'AIIMS', closing_rank: 1600 },
+      { name: 'AIIMS Nagpur', state: 'Maharashtra', type: 'AIIMS', closing_rank: 2000 },
+      { name: 'AIIMS Raipur', state: 'Chhattisgarh', type: 'AIIMS', closing_rank: 2500 },
+      { name: 'Madras Medical College', state: 'Tamil Nadu', type: 'State_Govt', closing_rank: 8000 },
+      { name: 'Grant Medical College Mumbai', state: 'Maharashtra', type: 'State_Govt', closing_rank: 10000 },
+      { name: 'B.J. Medical College Ahmedabad', state: 'Gujarat', type: 'State_Govt', closing_rank: 11000 },
+      { name: 'Govt. Medical College Kozhikode', state: 'Kerala', type: 'State_Govt', closing_rank: 12000 },
+      { name: 'Govt. Medical College Thiruvananthapur', state: 'Kerala', type: 'State_Govt', closing_rank: 15000 },
+      { name: 'Govt. Medical College Thrissur', state: 'Kerala', type: 'State_Govt', closing_rank: 18000 },
+      { name: 'S.N. Medical College Agra', state: 'UP', type: 'State_Govt', closing_rank: 20000 },
+      { name: 'Kasturba Medical College Manipal', state: 'Karnataka', type: 'Deemed', closing_rank: 25000 },
+      { name: 'Kasturba Medical College Mangalore', state: 'Karnataka', type: 'Deemed', closing_rank: 30000 },
+      { name: 'ESIC Medical College (AIQ seats)', state: 'Multiple', type: 'Central', closing_rank: 40000 },
+      { name: 'JSS Medical College Mysuru', state: 'Karnataka', type: 'Deemed', closing_rank: 45000 },
+      { name: 'Amrita Institute of Med. Sci.', state: 'Kerala', type: 'Deemed', closing_rank: 55000 },
+      { name: 'Sri Ramachandra Medical College', state: 'Tamil Nadu', type: 'Deemed', closing_rank: 65000 },
+      { name: 'Saveetha Medical College', state: 'Tamil Nadu', type: 'Deemed', closing_rank: 90000 },
+      { name: 'Yenepoya Medical College', state: 'Karnataka', type: 'Deemed', closing_rank: 120000 },
+      { name: 'ACS Medical College', state: 'Tamil Nadu', type: 'Private', closing_rank: 200000 },
+      { name: 'DY Patil Medical College Pune', state: 'Maharashtra', type: 'Private', closing_rank: 300000 },
+    ];
+
+    function marksToRank(totalMarks) {
+      const m = Math.max(0, Math.min(720, totalMarks));
+      const band = RANK_BANDS.find(b => m >= b.marks_min && m <= b.marks_max);
+      if (!band) return TOTAL_CANDIDATES;
+      const { marks_min: m1, marks_max: m2, rank_min: r1, rank_max: r2 } = band;
+      if (m2 === m1) return r1;
+      const position = (m2 - m) / (m2 - m1);
+      return Math.max(1, Math.round(r1 + position * (r2 - r1)));
+    }
+
+    function rankToPercentile(rank) {
+      const p = ((TOTAL_CANDIDATES - rank) / TOTAL_CANDIDATES) * 100;
+      return Math.max(0, Math.min(100, parseFloat(p.toFixed(2))));
+    }
+
+    // ── FIX 2: recommendColleges now includes a "reach" bucket ──────────────
+    // Previously, colleges where ratio > 1.3 were silently dropped, making the
+    // college section blank for low scorers. Now they are surfaced as "reach".
+    function recommendColleges(rank) {
+      const high = [], moderate = [], low = [], reach = [];
+      for (const c of COLLEGE_CUTOFFS) {
+        const ratio = rank / c.closing_rank;
+        if (ratio <= 0.8) high.push(c);
+        else if (ratio <= 1.1) moderate.push(c);
+        else if (ratio <= 1.3) low.push(c);
+        else reach.push(c);   // far out of reach, but shown aspirationally
+      }
+      const byRank = (a, b) => a.closing_rank - b.closing_rank;
+      return {
+        high: high.sort(byRank).slice(0, 12),
+        moderate: moderate.sort(byRank).slice(0, 12),
+        low: low.sort(byRank).slice(0, 12),
+        reach: reach.sort(byRank).slice(0, 8),  // nearest-cutoff colleges shown first
+      };
+    }
+
+    // Type badge colours for college cards
+    const TYPE_STYLE = {
+      AIIMS: 'background:#EEF2FF;color:#4338CA;border:1px solid #C7D2FE',
+      Central: 'background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0',
+      State_Govt: 'background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA',
+      Deemed: 'background:#FDF4FF;color:#9333EA;border:1px solid #E9D5FF',
+      Private: 'background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0',
+    };
+
+    function collegePill(type) {
+      const s = TYPE_STYLE[type] || TYPE_STYLE.Private;
+      const label = type === 'State_Govt' ? 'Govt' : type;
+      return `<span style="font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;font-family:'DM Mono',monospace;${s}">${label}</span>`;
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+
+    function tmSubmit() {
+      clearInterval(timerInt);
+      let correct = 0, wrong = 0, skipped = 0;
+      const ss = {};
+      qs.forEach((q, i) => {
+        if (!ss[q.sec]) ss[q.sec] = { c: 0, t: 0, marks: 0 };
+        ss[q.sec].t++;
+        if (answers[i] === undefined) { skipped++; }
+        else if (answers[i] === q.ans) { correct++; ss[q.sec].c++; ss[q.sec].marks += 4; }
+        else { wrong++; ss[q.sec].marks -= 1; }
+      });
+
+      const rawScore = correct * 4 - wrong;
+      const score = Math.max(0, Math.min(720, rawScore));
+      const maxSc = 720;
+      const acc = (correct + wrong) > 0 ? Math.round(correct / (correct + wrong) * 100) : 0;
+
+      const rank = marksToRank(score);
+      const perc = rankToPercentile(rank);
+      const isQualified = score >= sel.cutoff;
+
+      // ── Score hero ──
+      document.getElementById('rYear').textContent = sel.year;
+      document.getElementById('rScore').innerHTML = `${score}<span>/${maxSc}</span>`;
+
+      // ── FIX 3: percentile message for below-cutoff scores ───────────────
+      document.getElementById('rPerc').textContent = isQualified
+        ? perc.toFixed(2) + ' percentile'
+        : 'Below qualifying cutoff — not eligible for counselling';
+
+      // ── FIX 4: rank display (N/A when below cutoff) ──────────────────────
+      const re = document.getElementById('rRank');
+      re.textContent = isQualified ? rank.toLocaleString('en-IN') : 'N/A';
+      re.className = 'r-rank-val ' + (
+        !isQualified ? 'r-low' :
+          rank < 50000 ? 'r-good' :
+            rank < 300000 ? 'r-mid' : 'r-low'
+      );
+
+      const ce = document.getElementById('rCutoff');
+      ce.textContent = sel.cutoff;
+      ce.className = 'r-rank-val ' + (isQualified ? 'r-good' : 'r-low');
+
+      document.getElementById('rAcc').textContent = acc + '%';
+      document.getElementById('rC').textContent = correct;
+      document.getElementById('rW').textContent = wrong;
+      document.getElementById('rS').textContent = skipped;
+
+      // ── Subject breakdown bars ──
+      const subColors = { Physics: 'var(--secondary)', Chemistry: 'var(--green)', Biology: 'var(--orange)' };
+      const bEl = document.getElementById('rSubBars'); bEl.innerHTML = '';
+      for (const [sub, d] of Object.entries(ss)) {
+        const pct = Math.round(d.c / d.t * 100);
+        bEl.innerHTML += `<div class="r-sub-row">
+          <div class="r-sub-name">${sub.substring(0, 5)}.</div>
+          <div class="r-sub-track"><div class="r-sub-fill" style="width:${pct}%;background:${subColors[sub] || 'var(--primary)'}"></div></div>
+          <div class="r-sub-score">${d.c}/${d.t}&nbsp;<span style="font-size:10px;color:var(--text-3)">(${d.marks > 0 ? '+' : ''}${d.marks})</span></div>
+        </div>`;
+      }
+
+      // ── FIX 5: College predictions — always renders for 2024 ─────────────
+      const cp = document.getElementById('rColleges');
+      cp.innerHTML = '';
+      if (Number(sel.year) === 2024) {
+        const { high, moderate, low, reach } = recommendColleges(rank);
+
+        const buckets = renderCollegeBucket('✅ High Probability', 'likely', high)
+          + renderCollegeBucket('⚠️ Moderate Probability', 'possible', moderate)
+          + renderCollegeBucket('🔴 Low Probability', 'unlikely', low)
+          + renderCollegeBucket('🎯 Reach / Aspirational', 'reach', reach);
+
+        // Banner: contextual colour for qualified vs not
+        const bannerBg = isQualified ? 'var(--primary-light)' : 'var(--red-light)';
+        const bannerBorder = isQualified ? 'var(--primary)' : 'var(--red)';
+        const bannerText = isQualified
+          ? `Your estimated AIR: <strong>${rank.toLocaleString('en-IN')}</strong> &nbsp;·&nbsp; Percentile: <strong>${perc.toFixed(2)}%</strong>`
+          : `Score <strong>${score}</strong> is below the qualifying cutoff (${sel.cutoff}). AIR shown is indicative — you must qualify to be eligible for counselling.`;
+
+        cp.innerHTML = `
+          <div style="margin-bottom:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+            <div class="r-sec-title" style="margin-bottom:0">🎓 College Predictions</div>
+            <span style="font-size:10px;color:var(--text-3)">AIQ · NEET 2024 cutoffs · General (UR)</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-2);margin-bottom:14px;padding:8px 10px;background:${bannerBg};border-radius:8px;border-left:3px solid ${bannerBorder}">
+            ${bannerText}
+          </div>
+          ${buckets}
+          <div style="font-size:10px;color:var(--text-3);margin-top:12px;padding:10px;background:var(--bg);border-radius:8px;line-height:1.6;">
+            ⓘ Based on NEET 2024 AIQ closing ranks. Actual admissions depend on state quota, category, counselling round, and year-to-year variation. Always verify at mcc.nic.in.
+          </div>`;
+      }
+
+      try { showPage('tm'); } catch (e) { }
+      tmShow('tm-result-screen');
+      fetchAI(score, maxSc, correct, wrong, skipped, perc, rank, ss);
+    }
+
+    // ── FIX 6: renderCollegeBucket handles all four pill classes ─────────────
+    // Previously only 'likely' / 'possible' / 'unlikely' had labels; 'reach'
+    // was not handled, causing the label to silently render as the raw string.
+    function renderCollegeBucket(title, pillClass, list) {
+      if (!list.length) return '';
+      const PILL_LABELS = { likely: 'High', possible: 'Moderate', unlikely: 'Low', reach: 'Reach' };
+      const rows = list.map(c =>
+        `<div class="r-col-row">
+          <div style="flex:1;min-width:0">
+            <div class="r-col-name">${c.name}</div>
+            <div style="font-size:10px;color:var(--text-3);margin-top:2px">${c.state} &nbsp;&middot;&nbsp; Closing AIR: ${c.closing_rank.toLocaleString('en-IN')}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+            ${collegePill(c.type)}
+            <div class="r-pill pill-${pillClass}" style="font-size:8.5px">${PILL_LABELS[pillClass] || pillClass}</div>
+          </div>
+        </div>`
+      ).join('');
+      return `<div style="margin-bottom:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--text-2);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">${title}</div>
+        ${rows}
+      </div>`;
+    }
+
+    async function fetchAI(score, maxSc, correct, wrong, skipped, perc, rank, ss) {
+      const subSum = Object.entries(ss).map(([s, d]) =>
+        `${s}: ${d.c}/${d.t} (${d.marks > 0 ? '+' : ''}${d.marks} marks)`
+      ).join(', ');
+
+      const prompt = `NEET ${sel.year} mock test result:\nScore: ${score}/${maxSc} | Correct: ${correct} | Wrong: ${wrong} | Skipped: ${skipped}\nPercentile: ${perc.toFixed(2)} | Estimated AIR: ${rank.toLocaleString('en-IN')}\nSubject-wise: ${subSum} | Difficulty: ${sel.difficulty}\n\nGive a personalized 3-4 sentence analysis: acknowledge their performance honestly, highlight the strongest and weakest subject, and give ONE specific actionable improvement tip. Be direct but encouraging.`;
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+        const data = await res.json();
+        document.getElementById('rAiText').textContent =
+          (data.content || []).map(c => c.text || '').join('') || 'Analysis unavailable.';
+      } catch (e) {
+        document.getElementById('rAiText').textContent =
+          'AI analysis is available when served through the Claude platform. Your performance stats are shown above.';
+      }
+    }
+
+    function tmShow(id) {
+      document.querySelectorAll('.tm-screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function tmReset() {
+      clearInterval(timerInt); sel = null;
+      document.getElementById('tmCta').disabled = true;
+      document.getElementById('tmCta').textContent = 'Select a year to begin →';
+      document.querySelectorAll('.tm-yr-card').forEach(c => c.classList.remove('sel'));
+      document.getElementById('tmInfoStrip').style.display = 'none';
+      tmShow('tm-landing');
+    }
+
+    buildGrid();
+  </script>
+</body>
+
+</html>
